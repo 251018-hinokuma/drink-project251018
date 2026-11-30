@@ -1,0 +1,95 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.main {
+  width: 100%;
+  max-width: 380px;
+}
+
+.card {
+  border: 2px solid #222222;
+  background-color: #ffffff;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.form {
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.fieldGroup {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.labelBox {
+  width: 100%;
+  border: 1.5px solid #222222;
+  background-color: #ffffff;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #111111;
+  box-sizing: border-box;
+}
+
+.inputBox {
+  width: 100%;
+  border: 1.5px solid #222222;
+  border-top: none;
+  background-color: #ffffff;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #111111;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.inputBox:focus {
+  background-color: #fafafa;
+}
+
+.inputBox::placeholder {
+  color: #666666;
+}
+
+.submitButton,
+.loginButton {
+  width: 100%;
+  max-width: 220px;
+  border: 1.5px solid #222222;
+  background-color: #ffffff;
+  padding: 10px 16px;
+  font-size: 15px;
+  color: #111111;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.submitButton:hover:not(:disabled),
+.loginButton:hover {
+  background-color: #f3f3f3;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

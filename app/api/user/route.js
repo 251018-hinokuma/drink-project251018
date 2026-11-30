@@ -3,21 +3,13 @@ import mongoose from "mongoose";
 // import UserModel from "@/utils/schemaModels"; // ★ 不要なためコメントアウト
 import { User } from "@/utils/schemaModels"; // ★ シードデータと同じ正しいモデル名を使用
 import connectDB from "@/utils/database";
-
-export async function GET() {
+export async function GET(request) {
   try {
     await connectDB();
-
-    /* -------------------------------------------------------------
-    // 【元々の処理】ログインID等で動的にユーザーデータを取得する処理
-    const sessionUserId = request.headers.get("X-User-Id"); // 例: ヘッダーから取得する場合など
-    const searchFilter = mongoose.Types.ObjectId.isValid(sessionUserId)
-      ? { _id: sessionUserId }
-      : { userId: Number(sessionUserId) };
-    ------------------------------------------------------------- */
+    const userId = new URL(request.url).searchParams.get("userId");
 
     // ★ 強制的に userId=1 としてユーザーデータを取得する
-    const searchFilter = { userId: 1 };
+    const searchFilter = { userId: Number(userId) };
     const user = await User.findOne(searchFilter);
 
     if (!user) {

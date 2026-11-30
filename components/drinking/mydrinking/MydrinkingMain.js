@@ -4,6 +4,7 @@ import { useDrink } from "@/context/DrinkContext";
 import Header from "@/components/header/Header";
 import styles from "./MydrinkingMain.module.css";
 import Footer from "@/components/footer/Footer";
+import { useEffect, useState } from "react";
 export default function MydrinkingMain() {
   const {
     user,
@@ -14,6 +15,17 @@ export default function MydrinkingMain() {
     setUseMydrink,
   } = useDrink();
 
+  const [selecting ,setSelecting]=useState(false);
+
+  useEffect(()=>{
+    if(useMydrinkId!="" ||useMydrinkId!=null){
+    setSelecting(true)
+  }else{
+    setSelecting(false)
+  }
+  },[])
+  
+
   if (!user) {
     return (
       <div className={styles.wrapper}>
@@ -23,11 +35,29 @@ export default function MydrinkingMain() {
   }
 
   const handleSelectDrink = (drink, currentId) => {
+    setSelecting(true);
     setUseMydrinkInfo(drink);
     setUseMydrinkId(currentId);
     if (setUseMydrink) setUseMydrink(true);
     alert(`${drink.drinkName} を選択しました`);
   };
+
+  const moveNotPotoScreen=()=>{
+    if(selecting){
+        setNowScreen("NOTPHOTOMAIN")
+    }else{
+      alert("マイドリンクを選択してください")
+      return
+    }
+  }
+  const movePotoScreen=()=>{
+    if(selecting){
+        setNowScreen("PHOTOMAIN")
+    }else{
+      alert("マイドリンクを選択してください")
+      return
+    }
+  }
 
   return (
     <div className={styles.wrapper}>
@@ -54,9 +84,8 @@ export default function MydrinkingMain() {
                 <div className={styles.cardList}>
                   {user.drinkInfo.map((d) => {
                     const currentId = d.drinkId || d._id;
-                    const isSelected =
-                      useMydrinkId && String(currentId) === String(useMydrinkId);
-
+                    const isSelected = useMydrinkId && String(currentId) === String(useMydrinkId);
+                   
                     return (
                       <button
                         type="button"
@@ -95,14 +124,18 @@ export default function MydrinkingMain() {
               <button
                 type="button"
                 className={styles.modeButton}
-                onClick={() => setNowScreen("NOTPHOTOMAIN")}
+                onClick={() => 
+
+                  moveNotPotoScreen()}
               >
                 手動入力
               </button>
               <button
                 type="button"
                 className={styles.modeButton}
-                onClick={() => setNowScreen("PHOTOMAIN")}
+                onClick={() => 
+                  movePotoScreen()
+                }
               >
                 写真入力
               </button>

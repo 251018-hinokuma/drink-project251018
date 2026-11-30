@@ -12,7 +12,8 @@ import SettingMain from "@/components/setting/SettingMain";
 import MydrinkListMain from"@/components/mydrinkList/MydrinkListMain";
 import AddmyDrinkMain from "@/components/mydrinkList/addmydrink/AddmyDrinkMain";
 import ChangeUI from "@/components/changeUI/ChangeUIMain"
-
+import Login from "@/components/login/Login"
+import Register from "@/components/register/Register"
 export default function Home() {
   const { nowScreen, loading } = useDrink();
 
@@ -27,6 +28,10 @@ export default function Home() {
   }
 
   switch (nowScreen) {
+    case "LOGIN":
+      return <Login />;
+    case "REGISTER":
+      return <Register />;
     case "HOMEMAIN":
       return <HomeMain />;
     case "DRINKING":
@@ -50,6 +55,6 @@ export default function Home() {
     case "CHANGEUI":
       return <ChangeUI/>
     default:
-      return <HomeMain />;
+      return <Login />;
   }
 }

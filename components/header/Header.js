@@ -18,7 +18,7 @@ const SCREEN_TITLES = {
 };
 
 export default function Header() {
-  const { nowScreen, setNowScreen } = useDrink();
+  const { nowScreen, setNowScreen,useMydrink } = useDrink();
   const [deforeScreen, setDeforeScreen] = useState("HOMEMAIN");
 
   useEffect(() => {
@@ -33,8 +33,13 @@ export default function Header() {
         setDeforeScreen("MYDRINKING");
         break;
       case "PHOTOMAIN":
+        if(useMydrink){
+        setDeforeScreen("MYDRINKING");
+        break;
+        }else{
         setDeforeScreen("DRINKING");
         break;
+        }
       case "MYDRINKING":
         setDeforeScreen("DRINKING");
         break;

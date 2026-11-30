@@ -63,6 +63,10 @@ function TransparentImage({ src, alt = "", className, ...props }) {
 
 export default function Footer() {
   const { user, nowScreen, setNowScreen, UI } = useDrink();
+
+  // Header と同様に、ホーム画面や未指定時はフッターを表示しない
+
+
   const useUI = user && UI ? getuseUI(UI, user.userUI) : null;
 
   const navItems = [
@@ -79,7 +83,7 @@ export default function Footer() {
       extraClass: styles.bookItem,
     },
     {
-      key: "HOME",
+      key: "HOMEMAIN",
       label: "ホーム",
       iconSrc: null,
       extraClass: styles.homeItem,

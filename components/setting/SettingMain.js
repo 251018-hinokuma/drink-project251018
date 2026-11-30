@@ -6,7 +6,7 @@ import Header from "@/components/header/Header";
 import styles from "./SettingMain.module.css";
 import Footer from "@/components/footer/Footer";
 export default function SettingMain() {
-  const { user, updateUser, setDrinkTimer } = useDrink();
+  const { user, updateUser, setDrinkTimer,setNowScreen,setLoginUser } = useDrink();
 
   const [temperSetting, setTemperSetting] = useState(true);
   const [timerMinutes, setTimerMinutes] = useState(20);
@@ -224,6 +224,15 @@ export default function SettingMain() {
               </button>
             </div>
           </section>
+          <div>
+            <button
+            className={styles.logoutButton}
+            onClick={()=>{
+              setLoginUser(null);
+              setNowScreen("LOGIN");
+            }}
+            >ログアウト</button>
+          </div>
         </div>
         <Footer />
       </main>

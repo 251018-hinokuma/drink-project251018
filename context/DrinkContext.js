@@ -5,7 +5,8 @@ import { resetTimerStorage ,showNotification} from "@/lib/functions";
 const DrinkContext = createContext();
 
 export function DrinkProvider({ children }) {
-  const [nowScreen, setNowScreen] = useState("HOMEMAIN");
+  const [nowScreen, setNowScreen] = useState("LOGIN");
+  const [loginUser,setLoginUser]=useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [useMydrink, setUseMydrink] = useState(false);
@@ -119,7 +120,9 @@ export function DrinkProvider({ children }) {
   useEffect(() => {
     async function initDrink() {
       try {
-        const userRes = await fetch("/api/user");
+        
+        const userRes = await fetch(`/api/user?userId=${loginUser}`,{
+        });
 
         if (userRes.ok) {
           const userData = await userRes.json();
@@ -152,7 +155,7 @@ export function DrinkProvider({ children }) {
     }
 
     initDrink();
-  }, []);
+  }, [loginUser]);
   
   
 
@@ -317,7 +320,8 @@ useEffect(() => {
       value={{
         nowScreen,
         setNowScreen,
-
+        loginUser,
+        setLoginUser,
         user,
         setUser,
         loading,

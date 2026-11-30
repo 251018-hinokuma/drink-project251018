@@ -320,3 +320,28 @@
   background-color: #e2e8f0;
   transform: scale(0.97);
 }
+.logoutSection {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.logoutButton {
+  background-color: #d93829;
+  color: #ffffff;
+  border: 1.5px solid #9e2216;
+  border-radius: 6px;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logoutButton:hover {
+  background-color: #b82b1e;
+}
+
+.logoutButton:active {
+  background-color: #962116;
+}
