@@ -18,12 +18,12 @@ export default function MydrinkingMain() {
   const [selecting ,setSelecting]=useState(false);
 
   useEffect(()=>{
-    if(useMydrinkId!="" ||useMydrinkId!=null){
+    if(useMydrinkId!="" && useMydrinkId!=null){
     setSelecting(true)
   }else{
     setSelecting(false)
   }
-  },[])
+  },[useMydrinkId])
   
 
   if (!user) {

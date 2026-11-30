@@ -10,8 +10,11 @@ export function DrinkProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [useMydrink, setUseMydrink] = useState(false);
-  const [useMydrinkId, setUseMydrinkId] = useState(false);
+  const [useMydrinkId, setUseMydrinkId] = useState(null);
   const [useMydrinkInfo, setUseMydrinkInfo] = useState(null);
+  useEffect(()=>{
+    setUseMydrinkId(null)
+  },[])
 
   const [UI, setUI] = useState([]); // UI情報の管理用 State
 
