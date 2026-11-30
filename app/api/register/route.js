@@ -42,7 +42,9 @@ export async function  POST(request) {
         userStartTimer:new Date("2026-10-23T09:00:00"),
         userEndTimer:new Date("2026-10-23T20:00:00"),
     })
+
     return NextResponse.json(
+      
       { message: "ユーザー登録が完了しました", user: createdUser },
       { status: 201 }
     );
