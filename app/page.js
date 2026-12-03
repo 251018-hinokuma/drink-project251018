@@ -1,6 +1,8 @@
 "use client"
 
 import { useDrink } from "@/context/DrinkContext";
+import HomeAquarium from "@/components/home/HomeAquarium";
+import HomeFlower from "@/components/home/HomeFlower";
 import HomeMain from "@/components/home/HomeMain";
 import DrinkingMain from "@/components/drinking/DrinkingMain";
 import MydrinkingMain from "@/components/drinking/mydrinking/MydrinkingMain";
@@ -15,7 +17,7 @@ import ChangeUI from "@/components/changeUI/ChangeUIMain"
 import Login from "@/components/login/Login"
 import Register from "@/components/register/Register"
 export default function Home() {
-  const { nowScreen, loading } = useDrink();
+  const { nowScreen, loading , user } = useDrink();
 
   if (loading) {
     return (
@@ -33,7 +35,17 @@ export default function Home() {
     case "REGISTER":
       return <Register />;
     case "HOMEMAIN":
-      return <HomeMain />;
+      switch (user.userUI) {
+        case 1:
+          return <HomeFlower />;
+        case 2:
+          return <HomeAquarium />;
+        case 3:
+          return <HomeMain />;
+        default:
+          return <HomeMain />;
+      }
+      
     case "DRINKING":
       return <DrinkingMain />;
     case "NOTPHOTOMAIN":
