@@ -193,13 +193,70 @@
 }
 
 /* --- レイアウト全体（上部バーと天気/時刻の隙間を 0 にする） --- */
+
 .aquariumLayout {
   position: relative;
   z-index: 10;
+  width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
   gap: 0;
+}
+
+.waterBackOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: background 0.6s ease, opacity 0.6s ease, backdrop-filter 0.6s ease;
+}
+
+/* 澄んだ水（userProgress === 0 / 例外） */
+.waterTurbidity0 {
+  opacity: 0;
+  background: transparent;
+}
+
+/* 少し濁り（userProgress === 1） */
+.waterTurbidity1 {
+  opacity: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(132, 204, 22, 0.08) 0%,
+    rgba(101, 163, 13, 0.16) 100%
+  );
+}
+
+/* やや濁り（userProgress === 2） */
+.waterTurbidity2 {
+  opacity: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(163, 230, 53, 0.14) 0%,
+    rgba(113, 113, 122, 0.28) 100%
+  );
+}
+
+/* 強い濁り（userProgress === 3） */
+.waterTurbidity3 {
+  opacity: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(161, 98, 7, 0.26) 0%,
+    rgba(113, 63, 18, 0.44) 100%
+  );
+}
+
+/* かなり強い濁り（userProgress === 4） */
+.waterTurbidity4 {
+  opacity: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(113, 63, 18, 0.42) 0%,
+    rgba(66, 32, 6, 0.62) 100%
+  );
 }
 
 /* --- 最上部バー：左（ユーザー名）・中央（住所）・右（開始時刻終了時刻） --- */
@@ -514,19 +571,20 @@
   border: 1.5px solid #64748b;
   background-color: #091526;
   overflow: hidden;
-  display: flex;
-  align-items: flex-end;
+  position: relative;
 }
 
 .timerInner {
   width: 100%;
   height: 100%;
   border-radius: 0;
-  display: flex;
-  align-items: flex-end;
+  position: relative;
 }
 
 .timerGaugeFill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   width: 100%;
   border-radius: 0;
   transition: height 0.35s ease, background-color 0.35s ease;
@@ -680,9 +738,9 @@
 }
 
 .flowerFallback {
-  border: 1px solid #38bdf8;
+  border:none;
   border-radius: 0;
-  background-color: #10243e;
+  
   color: #38bdf8;
   font-size: 13px;
   font-weight: 800;
@@ -693,14 +751,14 @@
 .bottomWateringZone {
   flex-shrink: 0;
   width: 160px;
-  height: 54px;
+  height: 104px;
   z-index: 20;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.wateringButton {
+/* .wateringButton {
   position: relative;
   z-index: 2;
   width: 120px;
@@ -716,6 +774,22 @@
   align-items: center;
   gap: 6px;
   transition: transform 0.15s ease, background-color 0.15s ease;
+} */
+.wateringButton {
+  position: relative;
+  z-index: 2;
+  width: 110px;
+  height: 90px;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.15s ease;
 }
 
 .wateringButton:hover {
@@ -728,18 +802,32 @@
 }
 
 .wateringIconImg {
-  width: 20px;
-  height: 20px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   pointer-events: none;
 }
 
 .wateringLabel {
-  font-size: 13px;
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-size: 14px;
   font-weight: 800;
-  color: #38bdf8;
+  color: #0f172a;
   white-space: nowrap;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  text-shadow:
+    -1.5px -1.5px 0 #ffffff,
+     1.5px -1.5px 0 #ffffff,
+    -1.5px  1.5px 0 #ffffff,
+     1.5px  1.5px 0 #ffffff,
+     0px    0px    5px rgba(255, 255, 255, 0.95);
 }
 
 .wateringFallbackText {

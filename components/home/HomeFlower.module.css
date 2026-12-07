@@ -101,27 +101,40 @@
 /* --- レイヤー1（下）：太陽 / 月 --- */
 .celestialBody {
   position: absolute;
+  top: -36px;
+  left: 50%;
   transform: translateX(-50%);
   width: 300px;
   height: 300px;
   border-radius: 50%;
   z-index: 5;
-  transition: left 0.8s ease, top 0.8s ease;
+  pointer-events: none;
+  transition: left 0.8s ease, top 0.8s ease, background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
 /* 昼：太陽 */
 .sunBody {
-  background: radial-gradient(circle at 35% 35%, #fca5a5, #f87171 70%, #ef4444 100%);
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fca5a5 0%,
+    #f87171 65%,
+    #ef4444 100%
+  );
   border: 3px solid #dc2626;
-  box-shadow: 0 0 42px rgba(248, 113, 113, 0.6);
+  box-shadow: 0 0 42px rgba(248, 113, 113, 0.55);
   color: #1e293b;
 }
 
 /* 夜：月 */
 .moonBody {
-  background: radial-gradient(circle at 35% 35%, #fef08a, #fde047 75%, #eab308 100%);
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fef9c3 0%,
+    #fde047 70%,
+    #eab308 100%
+  );
   border: 3px solid #ca8a04;
-  box-shadow: 0 0 42px rgba(253, 224, 71, 0.5);
+  box-shadow: 0 0 42px rgba(253, 224, 71, 0.45);
   color: #0f172a;
 }
 
@@ -212,20 +225,21 @@
   }
 }
 
-/* --- レイヤー2（中）：天気（太陽すべてを覆うサイズ・太陽に連動） --- */
 /* --- レイヤー2（中）：天気（画面横幅いっぱい） --- */
+/* --- レイヤー2（中）：天気（太陽全体を覆うサイズ） --- */
 .weatherZone {
   position: absolute;
-  top: 28px;
+  top: -36px;
   left: 0;
   width: 100%;
-  height: 240px;
+  height: 300px;
   z-index: 15;
   pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  background: transparent;
 }
 
 .cloudBox {
@@ -243,20 +257,26 @@
   animation: cloudFloat 4s ease-in-out infinite;
 }
 
+.weatherImg {
+  width: 400px;
+  height: 600px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  transform: scale(1.2);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  mix-blend-mode: multiply;
+}
+
 .cloudFallback {
   font-size: 13px;
   font-weight: 700;
   color: #334155;
 }
 
-.weatherImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
+
 
 /* 霧のときは透明度を30%にする */
 .fogWeather {
@@ -327,6 +347,8 @@
 /* --- レイヤー3（上）：時刻・温度・湿度（天気より上） --- */
 .celestialInfoWrapper {
   position: absolute;
+  top: -36px;
+  left: 50%;
   transform: translateX(-50%);
   width: 300px;
   height: 300px;
@@ -346,7 +368,8 @@
   padding-top: 76px;
   text-align: center;
   line-height: 1.3;
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85);
+  color: #0f172a;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
 }
 
 .clockText {
@@ -387,6 +410,41 @@
   align-items: center;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
+/* 例外・通常：緑 */
+.timerGaugeGreen {
+  background: conic-gradient(
+    #22c55e var(--timer-deg, 0deg),
+    #e2e8f0 var(--timer-deg, 0deg)
+  );
+}
+
+.timerGaugeGreen .timerPercent {
+  color: #16a34a;
+}
+
+/* userProgress === 3：黄色 */
+.timerGaugeYellow {
+  background: conic-gradient(
+    #eab308 var(--timer-deg, 0deg),
+    #e2e8f0 var(--timer-deg, 0deg)
+  );
+}
+
+.timerGaugeYellow .timerPercent {
+  color: #ca8a04;
+}
+
+/* userProgress === 4：赤 */
+.timerGaugeRed {
+  background: conic-gradient(
+    #ef4444 var(--timer-deg, 0deg),
+    #e2e8f0 var(--timer-deg, 0deg)
+  );
+}
+
+.timerGaugeRed .timerPercent {
+  color: #dc2626;
+}
 
 .timerInner {
   width: 100%;
@@ -411,6 +469,8 @@
   width: 26px;
   height: 26px;
   object-fit: contain;
+  background: transparent;
+  mix-blend-mode: multiply;
 }
 
 .timerPercent {
@@ -430,7 +490,6 @@
   border-radius: 999px;
 }
 
-/* --- 中央：花と下まで繋がる茎 --- */
 /* --- 中央：花と葉っぱの手前で止まる茎 --- */
 .centerFlowerZone {
   position: absolute;
@@ -481,7 +540,10 @@
   height: 100%;
   object-fit: contain;
   transform-origin: bottom center;
-  filter: brightness(1.06) contrast(1.08);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  filter: contrast(1.05) brightness(1.04);
   mix-blend-mode: multiply;
 }
 
@@ -560,6 +622,10 @@
   max-height: none;
   transform: translate(-50%, -50%);
   object-fit: contain;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  mix-blend-mode: multiply;
   z-index: 1;
   pointer-events: none;
 }
@@ -578,8 +644,6 @@
   text-align: center;
 }
 
-
-
 .wateringLabel {
   position: relative;
   z-index: 2;
@@ -594,6 +658,14 @@
     -1.5px  1.5px 0 #ffffff,
              0px    0px   4px #ffffff,
      1.5px  1.5px 0 #ffffff;
+}
+
+/* 夜背景のときは乗算ブレンドを解除して暗くなりすぎるのを防ぐ */
+.nightSky .weatherImg,
+.nightSky .flowerImg,
+.nightSky .wateringIconImg,
+.nightSky .timerIconImg {
+  mix-blend-mode: normal;
 }
 
 .progress0,

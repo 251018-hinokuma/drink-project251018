@@ -1,18 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDrink } from "@/context/DrinkContext";
 import { getuseUI } from "@/lib/functions";
 import styles from "./HomeAquarium.module.css";
 import Footer from "@/components/footer/Footer";
-import {
-  isImageSource,
-  useCurrentTime,
-  getHomeDerivedState,
-  TransparentImage,
-  UIAsset,
-  WeatherDebugPanel,
-} from "./HomeShared";
+
+function getWaterTurbidityClass(userProgress) {
+  switch (userProgress) {
+    case 1:
+      return styles.waterTurbidity1;
+    case 2:
+      return styles.waterTurbidity2;
+    case 3:
+      return styles.waterTurbidity3;
+    case 4:
+      return styles.waterTurbidity4;
+    case 0:
+    default:
+      return styles.waterTurbidity0;
+  }
+}
 
 export default function HomeAquarium() {
   const {
@@ -25,10 +33,69 @@ export default function HomeAquarium() {
     address,
     UI,
     loading,
+    nowDate,
   } = useDrink();
 
-  const now = useCurrentTime(10000);
-  const [debugWeather, setDebugWeather] = useState(null);
+  const [timerPercent, setTimerPercent] = useState(0);
+  const [isDay, setIsDay] = useState(true);
+  const [useImageURL, setUseImageURL] = useState(null);
+  const [gaugeColorClass, setGaugeColorClass] = useState("");
+
+  useEffect(() => {
+    if (!calculatedTimer || calculatedTimer <= 0) {
+      setTimerPercent(0);
+      return;
+    }
+    setTimerPercent(Math.floor(Math.min((timerCount / calculatedTimer) * 100, 100)));
+  }, [timerCount, calculatedTimer]);
+
+  useEffect(() => {
+    const hours = new Date(nowDate).getHours();
+    setIsDay(hours >= 6 && hours < 18);
+  }, [nowDate]);
+
+  useEffect(() => {
+    const activeUI = UI && user ? getuseUI(UI, user.userUI) : null;
+    if (!activeUI) return;
+
+    switch (weatherData?.weather) {
+      case "快晴":
+        setUseImageURL(activeUI.WeatherUI_0);
+        break;
+      case "晴れ":
+        setUseImageURL(activeUI.WeatherUI_1);
+        break;
+      case "曇り":
+        setUseImageURL(activeUI.WeatherUI_2);
+        break;
+      case "霧":
+        setUseImageURL(activeUI.WeatherUI_3);
+        break;
+      case "雨":
+        setUseImageURL(activeUI.WeatherUI_4);
+        break;
+      case "雪":
+        setUseImageURL(activeUI.WeatherUI_5);
+        break;
+      case "にわか雨":
+        setUseImageURL(activeUI.WeatherUI_6);
+        break;
+      case "雷雨":
+        setUseImageURL(activeUI.WeatherUI_7);
+        break;
+      default:
+        setUseImageURL(activeUI.WeatherUI_1);
+        break;
+    }
+  }, [weatherData, UI, user]);
+
+  useEffect(() => {
+    userProgress === 3
+      ? setGaugeColorClass(styles.timerGaugeYellow)
+      : userProgress === 4
+      ? setGaugeColorClass(styles.timerGaugeRed)
+      : setGaugeColorClass(styles.timerGaugeGreen);
+  }, [userProgress]);
 
   if (loading || !user) {
     return (
@@ -42,51 +109,20 @@ export default function HomeAquarium() {
     return <div className={styles.loadingScreen}>UI設定を読み込み中...</div>;
   }
 
-  const {
-    formattedTime,
-    isDay,
-    currentWeather,
-    weatherAsset,
-    isFog,
-    hasWeatherVisual,
-    safeProgressIndex,
-    currentMainAsset,
-    currentProgressClass,
-    isWiltedOrStressed,
-    timerPercent,
-    stageBackgroundStyle,
-    timerRangeText,
-  } = getHomeDerivedState({
-    now,
-    user,
-    useUI,
-    styles,
-    timerCount,
-    calculatedTimer,
-    userProgress,
-    weatherData,
-    debugWeather,
-  });
-
-  const timerPeriodText = "00:00~00:00";
-
-  const gaugeToneClass =
-    safeProgressIndex >= 4
-      ? styles.timerGaugeRed
-      : safeProgressIndex === 3
-      ? styles.timerGaugeYellow
-      : styles.timerGaugeGreen;
+  const turbidityClass = getWaterTurbidityClass(userProgress);
 
   return (
     <div className={styles.wrapper}>
       <main
         className={`${styles.stage} ${
           isDay ? styles.daySky : styles.nightSky
-        } ${currentProgressClass}`}
-        style={stageBackgroundStyle}
+        } `}
       >
         {/* 水槽用：背景専用の水濁りレイヤー */}
-        <div className={styles.waterBackOverlay} aria-hidden="true" />
+        <div
+          className={`${styles.waterBackOverlay} ${turbidityClass}`}
+          aria-hidden="true"
+        />
 
         {/* 水槽用：下から上へ昇る気泡アニメーション */}
         <div className={styles.aquariumBubbles} aria-hidden="true">
@@ -109,7 +145,12 @@ export default function HomeAquarium() {
                 : "現在地取得中..."}
             </div>
 
-            <div className={styles.topTimerRange}>{timerRangeText}</div>
+            <div className={styles.topTimerRange}>
+              {new Date(user.userStartTimer).getHours()}:
+              {new Date(user.userStartTimer).getMinutes().toString().padStart(2, "0")}~
+              {new Date(user.userEndTimer).getHours()}:
+              {new Date(user.userEndTimer).getMinutes().toString().padStart(2, "0")}
+            </div>
           </header>
 
           {/* 上段：天気＋時刻＋電灯（空白なく密着） */}
@@ -117,17 +158,15 @@ export default function HomeAquarium() {
             <section className={styles.topSplitRow} aria-label="天気と時刻">
               <div
                 className={`${styles.weatherZone} ${
-                  isFog ? styles.fogWeather : ""
+                  isDay ? styles.weatherDay : styles.weatherNight
                 }`}
               >
-                {hasWeatherVisual && (
+                {useImageURL && (
                   <div className={styles.cloudBox}>
-                    <UIAsset
-                      src={weatherAsset}
+                    <img
+                      src={useImageURL}
                       alt=""
-                      fallbackText=""
                       className={styles.cloudFallback}
-                      imgClassName={styles.weatherImg}
                     />
                   </div>
                 )}
@@ -135,7 +174,10 @@ export default function HomeAquarium() {
 
               <div className={styles.celestialInfo}>
                 <div className={styles.clockText} aria-label="現在時刻">
-                  <span>{formattedTime}</span>
+                  <span>
+                    {new Date(nowDate).getHours()}:
+                    {new Date(nowDate).getMinutes().toString().padStart(2, "0")}
+                  </span>
                 </div>
                 <div className={styles.weatherMetrics}>
                   <div>
@@ -174,17 +216,23 @@ export default function HomeAquarium() {
               <div className={styles.timerRing} aria-label="タイマーゲージ">
                 <div className={styles.timerInner}>
                   <div
-                    className={`${styles.timerGaugeFill} ${gaugeToneClass}`}
-                    style={{ height: `${timerPercent}%` }}
+                    className={`${styles.timerGaugeFill} ${gaugeColorClass}`}
+                    style={{
+                      height: `${
+                        userProgress == 3
+                          ? "150%"
+                          : userProgress == 4
+                          ? "200%"
+                          : `${timerPercent}%`
+                      }`,
+                    }}
                   />
                 </div>
               </div>
-              <UIAsset
+              <img
                 src={useUI.TimerUI}
                 alt="タイマー"
-                fallbackText="TMR"
                 className={styles.timerLabel}
-                imgClassName={styles.timerIconImg}
               />
               <span className={styles.timerPercent}>{timerPercent}%</span>
               <span className={styles.timerSubText}>
@@ -194,56 +242,38 @@ export default function HomeAquarium() {
 
             <div className={styles.centerColumn}>
               <div className={styles.centerFlowerZone}>
-                <div
-                  className={`${styles.flowerWrapper} ${
-                    isWiltedOrStressed
-                      ? styles.flowerWilted
-                      : styles.flowerHealthy
-                  }`}
-                >
-                  <UIAsset
-                    src={currentMainAsset}
-                    alt={`魚の状態段階 ${safeProgressIndex}`}
-                    fallbackText={`${useUI.UIName || "水槽"} ${
-                      safeProgressIndex + 1
-                    }段階`}
+                <div className={styles.flowerWrapper}>
+                  <img
+                    src={useUI.ProgressUI_0}
+                    alt="魚の状態段階 "
                     className={styles.flowerFallback}
-                    imgClassName={styles.flowerImg}
                   />
                 </div>
               </div>
 
-              <div className={styles.bottomWateringZone}>
-                <button
-                  type="button"
-                  onClick={() => setNowScreen("DRINKING")}
-                  className={styles.wateringButton}
-                >
-                  {isImageSource(useUI.DrinkingUI) ? (
-                    <>
-                      <TransparentImage
-                        src={useUI.DrinkingUI}
-                        alt=""
-                        aria-hidden="true"
-                        className={styles.wateringIconImg}
-                      />
-                      <span className={styles.wateringLabel}>水分補給</span>
-                    </>
-                  ) : (
-                    <span className={styles.wateringFallbackText}>
-                      {useUI.DrinkingUI || "水分補給"}
-                    </span>
-                  )}
-                </button>
-              </div>
+            <div className={styles.bottomWateringZone}>
+              <button
+                type="button"
+                onClick={() => setNowScreen("DRINKING")}
+                className={styles.wateringButton}
+              >
+                {useUI.DrinkingUI ? (
+                  <>
+                    <img
+                      src={useUI.DrinkingUI}
+                      alt=""
+                      aria-hidden="true"
+                      className={styles.wateringIconImg}
+                    />
+                    <span className={styles.wateringLabel}>水分補給</span>
+                  </>
+                ) : (
+                  <span className={styles.wateringLabel}>水分補給</span>
+                )}
+              </button>
+            </div>
             </div>
           </section>
-
-          <WeatherDebugPanel
-            currentWeather={currentWeather}
-            debugWeather={debugWeather}
-            onSelectWeather={setDebugWeather}
-          />
 
           <div className={styles.footerSlot}>
             <Footer />

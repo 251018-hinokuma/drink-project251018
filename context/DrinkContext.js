@@ -25,6 +25,7 @@ export function DrinkProvider({ children }) {
   const [calculatedTimer, setCalculatedTimer] = useState(600);
   const [timerCount, setTimerCount] = useState(0);
   const [userProgress, setProgress] = useState(0);
+  const [nowDate, setNowDate] = useState("");
 
   // 位置情報と気象データ
   const [location, setLocation] = useState({ lat: null, lng: null });
@@ -32,6 +33,13 @@ export function DrinkProvider({ children }) {
   const [weatherData, setWeatherData] = useState({ temperature: null, humidity: null ,weather:null});
 
   
+  useEffect(() => { 
+    const interval = setInterval(() => {
+      setNowDate(new Date());
+    }, 10000);
+
+    return () => clearInterval(interval);
+  }, [nowDate]);
 
   // ★ 位置情報・天気・都市名の取得関数
   const getLocation = useCallback(() => {
@@ -347,6 +355,7 @@ useEffect(() => {
         getLocation,
         address,
         UI,
+        nowDate,
       }}
     >
       {children}
