@@ -243,6 +243,7 @@ useEffect(() => {
       resetCount()
       return;
     } 
+    
     if (typeof window === "undefined") return;
 
     let startTime = localStorage.getItem("drink_timer_start_time");
