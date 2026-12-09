@@ -235,7 +235,7 @@ export default function HomeAquarium() {
                 className={styles.timerLabel}
               /> */}
               <span className={styles.timerLabel}>タイマー</span>
-              <span className={styles.timerPercent}>{timerPercent}%</span>
+              <span className={styles.timerPercent}>{userProgress==3?"150":userProgress==4?"200":`${timerPercent}`}%</span>
               <span className={styles.timerSubText}>
                 {timerCount}/{calculatedTimer}秒
               </span>
