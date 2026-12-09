@@ -229,11 +229,12 @@ export default function HomeAquarium() {
                   />
                 </div>
               </div>
-              <img
+              {/* <img
                 src={useUI.TimerUI}
                 alt="タイマー"
                 className={styles.timerLabel}
-              />
+              /> */}
+              <span className={styles.timerLabel}>タイマー</span>
               <span className={styles.timerPercent}>{timerPercent}%</span>
               <span className={styles.timerSubText}>
                 {timerCount}/{calculatedTimer}秒

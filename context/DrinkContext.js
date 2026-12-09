@@ -239,13 +239,17 @@ useEffect(() => {
     const currentMinutes = nowDate.getHours() * 60 + nowDate.getMinutes();
     const startMinutes = startDate.getHours() * 60 + startDate.getMinutes();
     const endMinutes = endDate.getHours() * 60 + endDate.getMinutes();
-    if (currentMinutes < startMinutes || currentMinutes > endMinutes) return;
+    if (currentMinutes < startMinutes || currentMinutes > endMinutes) {
+      resetCount()
+      return;
+    } 
     if (typeof window === "undefined") return;
 
     let startTime = localStorage.getItem("drink_timer_start_time");
     if (!startTime) {
       startTime = Date.now().toString();
       localStorage.setItem("drink_timer_start_time", startTime);
+      
     }
 
     const updateTimer = () => {

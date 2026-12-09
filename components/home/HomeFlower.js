@@ -293,13 +293,15 @@ export default function HomeFlower() {
                 aria-label="タイマー"
               >
                 <div className={styles.timerInner}>
-                  {useUI.TimerUI && (
+                  {/* {useUI.TimerUI && (
                     <img
                       src={useUI.TimerUI}
                       alt="タイマー"
                       className={styles.timerIconImg}
                     />
-                  )}
+                  )} */}
+                  <span className={styles.timerLabel}>タイマー</span>
+                  
                   <span className={styles.timerPercent}>{userProgress==3?"150%":userProgress==4?"200%":`${timerPercent}%`}</span>
                 </div>
               </div>
