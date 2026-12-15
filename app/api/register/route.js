@@ -39,8 +39,8 @@ export async function  POST(request) {
         userProgress: 0,
         userposition: "Tokyo",
         userUI:1,
-        userStartTimer:new Date("2026-10-23T09:00:00"),
-        userEndTimer:new Date("2026-10-23T20:00:00"),
+        userStartTimer:new Date("2026-10-23T09:00:00+09:00"),
+        userEndTimer:new Date("2026-10-23T20:00:00+09:00"),
     })
 
     return NextResponse.json(
