@@ -228,7 +228,7 @@ useEffect(() => {
     }
 
     setCalculatedTimer(calculatedtimer);
-  }, [drinkTimer, weatherData.temperature, weatherData.humidity, user?.userTemperSetting]);
+  }, [drinkTimer, weatherData.temperature, weatherData.humidity, user?.userTemperSetting,loginUser]);
 
   // タイムスタンプ + localStorage によるタイマー計算
   useEffect(() => {
@@ -284,7 +284,7 @@ useEffect(() => {
     const intervalId = setInterval(updateTimer, 1000);
 
     return () => clearInterval(intervalId);
-  }, [calculatedTimer,user]);
+  }, [calculatedTimer,user,loginUser]);
 
   // タイマーリセット処理
   const resetCount = useCallback(() => {
