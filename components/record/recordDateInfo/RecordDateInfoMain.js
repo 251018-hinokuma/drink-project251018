@@ -1,12 +1,14 @@
 "use client";
 
 import { useDrink } from "@/context/DrinkContext";
+
 import { searchDrinkDate, sortSearchDrinkDate } from "@/lib/functions";
 import Header from "@/components/header/Header";
 import styles from "./RecordDateInfoMain.module.css";
 import Footer from "@/components/footer/Footer";
 export default function RecordDateInfoMain() {
   const { user, searchDate } = useDrink();
+  
 
   if (!user) {
     return (
@@ -18,6 +20,14 @@ export default function RecordDateInfoMain() {
 
   const searchDrinkInfo = searchDrinkDate(user, searchDate);
   const searchDrinkInfoList = sortSearchDrinkDate(searchDrinkInfo);
+  const sumcalorie = (searchDrinkInfoList || []).reduce(
+    (sum, item) => sum + (Number(item.drinkCalorie) || 0),
+    0
+  );
+  const sumvalue = (searchDrinkInfoList || []).reduce(
+    (sum, item) => sum + (Number(item.drinkValue) || 0),
+    0
+  );
 
   // "2026-10-23" を "2026/10/23" 表記に整形
   const formattedDate = searchDate
@@ -32,7 +42,7 @@ export default function RecordDateInfoMain() {
         <div className={styles.content}>
           <section className={styles.recordBox} aria-label="日別記録詳細">
             {/* 上段：日付ヘッダー */}
-            <div className={styles.dateHeader}>{formattedDate}</div>
+            <div className={styles.dateHeader}>{formattedDate}<br></br> 飲料量:{sumvalue}mL<br></br> 合計カロリー:{sumcalorie}cal</div>
 
             {/* 中段：縦4段カードの横スクロールリスト（下部にスクロールバー） */}
             {searchDrinkInfoList && searchDrinkInfoList.length > 0 ? (
@@ -42,7 +52,7 @@ export default function RecordDateInfoMain() {
                     "ja-JP",
                     { hour: "2-digit", minute: "2-digit" }
                   );
-
+                  
                   return (
                     <article
                       key={list.drinkRecordId || list._id}
