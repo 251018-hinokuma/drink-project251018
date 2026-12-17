@@ -29,12 +29,12 @@ export async function POST(request) {
       !isNaN(Number(customValue));
     const parsedCustomValue = hasCustomValue ? Number(customValue) : 0;
 
-    // 摂取カロリーの計算
+
     const finalDrinkCalorie = Math.round(
       (parsedCustomValue / 100) * Number(reqMyDrinkImgCalorie)
     );
 
-    // 保存用データオブジェクトの作成
+
     const newRecord = {
       drinkRecordId: new mongoose.Types.ObjectId().toString(),
       drinkId: new mongoose.Types.ObjectId().toString(),
@@ -44,7 +44,7 @@ export async function POST(request) {
       drinkDate: new Date(),
     };
 
-    // MongoDB 検索用クエリ
+   
     const searchFilter = mongoose.Types.ObjectId.isValid(userId)
       ? { _id: userId }
       : { userId: Number(userId) };

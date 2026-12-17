@@ -67,7 +67,7 @@ export default function Header() {
     }
   }, [nowScreen]);
 
-  // ホーム画面ではヘッダーを表示しない
+
   if (!nowScreen || nowScreen === "HOMEMAIN") {
     return null;
   }

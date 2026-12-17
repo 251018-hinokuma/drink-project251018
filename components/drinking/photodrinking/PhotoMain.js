@@ -22,7 +22,7 @@ export default function PhotoMain() {
     setNowScreen,
   } = useDrink();
 
-  // プレビュー用に軽量リサイズ
+  
   const resizeImage = (file, maxSize = 480, quality = 0.6) => {
     return new Promise((resolve) => {
       const reader = new FileReader();
@@ -54,7 +54,7 @@ export default function PhotoMain() {
     });
   };
 
-  // 「飲む前(左)」と「飲んだ後(右)」を1枚の画像に結合してAIの読み込みを高速化
+ 
   const mergeImagesSideBySide = (
     beforeSrc,
     afterSrc,

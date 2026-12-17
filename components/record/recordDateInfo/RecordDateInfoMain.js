@@ -1,14 +1,14 @@
 "use client";
 
 import { useDrink } from "@/context/DrinkContext";
-
 import { searchDrinkDate, sortSearchDrinkDate } from "@/lib/functions";
 import Header from "@/components/header/Header";
 import styles from "./RecordDateInfoMain.module.css";
 import Footer from "@/components/footer/Footer";
+
 export default function RecordDateInfoMain() {
-  const { user, searchDate } = useDrink();
-  
+  // 💡 setUser, setNowScreen も取り出す
+  const { user, setUser, searchDate, setNowScreen } = useDrink();
 
   if (!user) {
     return (
@@ -34,6 +34,55 @@ export default function RecordDateInfoMain() {
     ? String(searchDate).replace(/-/g, "/")
     : "日付未選択";
 
+  const handleSubmit = async (recordId) => {
+    if (!recordId) {
+      alert("削除対象のIDが見つかりません");
+      return;
+    }
+    if (!confirm("この記録を削除しますか？")) return;
+
+    try {
+      const payload = {
+        deleteuserId: user?.userId || 1,
+        deleterecordId: recordId,
+      };
+      // 💡 スラッシュを1つに修正 (/api/user)
+      const response = await fetch("/api/user", {
+        method: "DELETE",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const contentType = response.headers.get("content-type");
+      if (!contentType || !contentType.includes("application/json")) {
+        const errorText = await response.text();
+        console.error("サーバーエラー詳細:", errorText);
+        alert(`サーバーエラーが発生しました (${response.status})`);
+        return;
+      }
+
+      const jsonData = await response.json();
+
+      if (response.ok) {
+        if (jsonData.user && setUser) {
+          setUser(jsonData.user);
+        }
+        alert(jsonData.message || "記録を削除しました");
+        if (setNowScreen) {
+          setNowScreen("RECORDDATE");
+        }
+      } else {
+        alert(jsonData.error || "エラーが発生しました");
+      }
+    } catch (error) {
+      console.error("送信エラー:", error);
+      alert("送信に失敗しました");
+    }
+  };
+
   return (
     <div className={styles.wrapper}>
       <main className={styles.stage}>
@@ -42,9 +91,13 @@ export default function RecordDateInfoMain() {
         <div className={styles.content}>
           <section className={styles.recordBox} aria-label="日別記録詳細">
             {/* 上段：日付ヘッダー */}
-            <div className={styles.dateHeader}>{formattedDate}<br></br> 飲料量:{sumvalue}mL<br></br> 合計カロリー:{sumcalorie}cal</div>
+            <div className={styles.dateHeader}>
+              {formattedDate}
+              <br /> 飲料量:{sumvalue}mL
+              <br /> 合計カロリー:{sumcalorie}cal
+            </div>
 
-            {/* 中段：縦4段カードの横スクロールリスト（下部にスクロールバー） */}
+            {/* 中段：縦4段カードの横スクロールリスト */}
             {searchDrinkInfoList && searchDrinkInfoList.length > 0 ? (
               <div className={styles.cardList}>
                 {searchDrinkInfoList.map((list) => {
@@ -52,7 +105,7 @@ export default function RecordDateInfoMain() {
                     "ja-JP",
                     { hour: "2-digit", minute: "2-digit" }
                   );
-                  
+
                   return (
                     <article
                       key={list.drinkRecordId || list._id}
@@ -68,6 +121,16 @@ export default function RecordDateInfoMain() {
                       <div className={styles.cardCell}>
                         {list.drinkCalorie} kcal
                       </div>
+                      <button
+                        type="button"
+                        className={styles.deleteButton}
+                        onClick={() => {
+                          // 💡 list.recordId ではなく drinkRecordId（または _id）を渡す
+                          handleSubmit(list.drinkRecordId || list._id);
+                        }}
+                      >
+                        削除
+                      </button>
                     </article>
                   );
                 })}

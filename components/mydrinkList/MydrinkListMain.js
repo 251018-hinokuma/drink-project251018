@@ -51,7 +51,7 @@ export default function MydrinkingListMain() {
     }
   };
 
-  // user が null (データ取得中など) の場合の保護
+ 
   if (!user) {
     return (
       <div className={styles.wrapper}>

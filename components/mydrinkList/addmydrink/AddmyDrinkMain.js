@@ -8,7 +8,7 @@ import Footer from "@/components/footer/Footer";
 export default function AddmyDrinkMain() {
   const { user, setUser, setNowScreen } = useDrink();
 
-  // 入力フォーム用 State
+
   const [drinkName, setDrinkName] = useState("");
   const [drinkValue, setDrinkValue] = useState("");
   const [drinkCalorie, setDrinkCalorie] = useState("");
@@ -42,11 +42,11 @@ export default function AddmyDrinkMain() {
 
       if (response.ok) {
         alert(jsonData.message || "マイドリンクを追加しました");
-        // 最新のユーザー情報（更新された drinkInfo 含む）を Context に反映
+     
         if (jsonData.user && setUser) {
           setUser(jsonData.user);
         }
-        // 登録後に一覧画面などへ戻す場合
+      
         if (setNowScreen) {
           setNowScreen("MYDRINKING");
         }

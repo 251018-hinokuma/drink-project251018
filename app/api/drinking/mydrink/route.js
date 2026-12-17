@@ -10,7 +10,7 @@ export async function POST(request) {
     const body = await request.json();
     const { userId = 1, drinkName, drinkValue, drinkCalorie } = body;
 
-    // 入力チェック
+
     if (!drinkName || drinkValue === undefined || drinkValue === "") {
       return NextResponse.json(
         { error: "ドリンク名と容量は必須項目です" },
@@ -18,7 +18,7 @@ export async function POST(request) {
       );
     }
 
-    // 保存用マイドリンクオブジェクトの作成
+
     const newDrinkInfo = {
       drinkId: new mongoose.Types.ObjectId().toString(),
       drinkName: String(drinkName),
@@ -26,12 +26,11 @@ export async function POST(request) {
       drinkCalorie: Number(drinkCalorie) || 0,
     };
 
-    // userId が ObjectId (24文字) か数値 (1, 2等) かで検索フィルターを切り替え
+   
     const searchFilter = mongoose.Types.ObjectId.isValid(userId)
       ? { _id: userId }
       : { userId: Number(userId) };
 
-    // ユーザーの drinkInfo 配列に追加
     const updatedUser = await User.findOneAndUpdate(
       searchFilter,
       { $push: { drinkInfo: newDrinkInfo } },
@@ -73,7 +72,7 @@ export async function DELETE(request) {
       {
         $pull: {drinkInfo:{drinkId:String(deletedrinkId)}},
       },
-      { new: true } // 更新後の最新のデータを取得するオプション
+      { new: true } 
 
   )
   if (!updatedUser) {

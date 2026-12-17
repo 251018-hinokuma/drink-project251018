@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { UI } from "@/utils/schemaModels"; // ★ シードデータと同じ正しいモデル名を使用
+import { UI } from "@/utils/schemaModels"; 
 import connectDB from "@/utils/database";
 
 export async function GET() {

@@ -1,7 +1,7 @@
 
 import { NextResponse } from "next/server";
-import mongoose from "mongoose"; 
-import { User } from "@/utils/schemaModels"; // ★ シードデータと同じ正しいモデル名を使用
+
+import { User } from "@/utils/schemaModels"; 
 import connectDB from "@/utils/database";
 export async function  POST(request) {
     try{

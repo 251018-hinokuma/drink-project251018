@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import mongoose from "mongoose"; 
-// import UserModel from "@/utils/schemaModels"; // ★ 不要なためコメントアウト
-import { User } from "@/utils/schemaModels"; // ★ シードデータと同じ正しいモデル名を使用
+
+import { User } from "@/utils/schemaModels"; 
 import connectDB from "@/utils/database";
 export async function GET(request) {
   try {
     await connectDB();
     const userId = new URL(request.url).searchParams.get("userId");
 
-    // ★ 強制的に userId=1 としてユーザーデータを取得する
+ 
     const searchFilter = { userId: Number(userId) };
     const user = await User.findOne(searchFilter);
 
@@ -34,7 +34,7 @@ export async function POST(request) {
   try {
     await connectDB();
 
-    // 1. フロントエンドから送られてきたデータ（JSON）を解析して受け取る
+
     const body = await request.json();
     const { 
       drinkName, 
@@ -42,7 +42,7 @@ export async function POST(request) {
       drinkCalorie 
     } = body;
 
-    // 2. 保存用のレコードオブジェクトを作成
+    
     const newRecord = {
       drinkRecordId: new mongoose.Types.ObjectId().toString(),
       drinkId: new mongoose.Types.ObjectId().toString(),
@@ -52,27 +52,18 @@ export async function POST(request) {
       drinkDate: new Date(),
     };
 
-    /* -------------------------------------------------------------
-    // 【元々の処理】リクエストに含まれるIDやObjectIdで動的にフィルターを変更する処理
-    const { userId } = body;
-    const searchFilter = mongoose.Types.ObjectId.isValid(userId)
-      ? { _id: userId }
-      : { userId: Number(userId) };
-    ------------------------------------------------------------- */
-
-    // 3. 常に「userId=1（数値型）」のユーザーを対象にするフィルター定義
     const searchFilter = { userId: 1 };
 
-    // 4. データベースのユーザーデータを更新
+
     const updatedUser = await User.findOneAndUpdate(
       searchFilter,
       {
         $push: { drinkrecord: newRecord },
       },
-      { new: true } // 更新後の最新のデータを取得するオプション
+      { new: true } 
     );
 
-    // 5. ユーザーが見つからなかった場合のハンドリング
+
     if (!updatedUser) {
       return NextResponse.json(
         { error: "ユーザーが見つかりませんでした (userId: 1 のデータが必要です)" },
@@ -80,7 +71,7 @@ export async function POST(request) {
       );
     }
 
-    // 6. 成功した場合のレスポンスを返す
+
     return NextResponse.json({
       message: "記録を追加しました",
       record: newRecord,
@@ -99,8 +90,6 @@ export async function POST(request) {
 export async function PUT(request) {
   try {
     const body = await request.json();
-
-    // Mongo標準フィールド(_id, __v)の除去
     delete body._id;
     delete body.__v;
 
@@ -116,6 +105,49 @@ export async function PUT(request) {
   } catch (error) {
     return NextResponse.json(
       { message: "更新失敗", error: error.message },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(request) {
+  try {
+    await connectDB();
+    const body = await request.json();
+    const { deleteuserId, deleterecordId } = body;
+
+    const searchFilter = { userId: Number(deleteuserId) };
+    const updatedUser = await User.findOneAndUpdate(
+      searchFilter,
+      {
+        $pull: {
+          drinkrecord: {
+            $or: [
+              { drinkRecordId: String(deleterecordId) },
+              ...(mongoose.Types.ObjectId.isValid(deleterecordId)
+                ? [{ _id: deleterecordId }]
+                : []),
+            ],
+          },
+        },
+      },
+      { new: true }
+    );
+
+    if (!updatedUser) {
+      return NextResponse.json(
+        { error: "ユーザーが見つかりませんでした" },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({
+      message: "レコードを削除しました",
+      user: updatedUser,
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { error: "削除処理中にサーバーエラーが発生しました", details: error.message },
       { status: 500 }
     );
   }

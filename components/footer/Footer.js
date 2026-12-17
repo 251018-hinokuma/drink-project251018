@@ -15,7 +15,7 @@ function isImageSource(value) {
   );
 }
 
-/* JPGなどの白背景を自動透過して表示するコンポーネント */
+
 function TransparentImage({ src, alt = "", className, ...props }) {
   const [processedSrc, setProcessedSrc] = useState(src);
 
@@ -64,7 +64,7 @@ function TransparentImage({ src, alt = "", className, ...props }) {
 export default function Footer() {
   const { user, nowScreen, setNowScreen, UI } = useDrink();
 
-  // Header と同様に、ホーム画面や未指定時はフッターを表示しない
+
 
 
   const useUI = user && UI ? getuseUI(UI, user.userUI) : null;

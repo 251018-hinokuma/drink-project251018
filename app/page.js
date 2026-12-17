@@ -3,7 +3,6 @@
 import { useDrink } from "@/context/DrinkContext";
 import HomeAquarium from "@/components/home/HomeAquarium";
 import HomeFlower from "@/components/home/HomeFlower";
-import HomeMain from "@/components/home/HomeMain";
 import DrinkingMain from "@/components/drinking/DrinkingMain";
 import MydrinkingMain from "@/components/drinking/mydrinking/MydrinkingMain";
 import NotPhotoMain from "@/components/drinking/notphotodrinking/NotPhotoMain";
@@ -41,9 +40,9 @@ export default function Home() {
         case 2:
           return <HomeAquarium />;
         case 3:
-          return <HomeMain />;
+          return <HomeFlower />;
         default:
-          return <HomeMain />;
+          return <HomeFlower />;
       }
       
     case "DRINKING":

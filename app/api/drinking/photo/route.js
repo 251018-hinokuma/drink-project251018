@@ -7,7 +7,7 @@ import { GoogleGenAI } from "@google/genai";
 
 export const maxDuration = 60;
 
-// IPv4 のみで接続する設定
+
 dns.setDefaultResultOrder("ipv4first");
 if (typeof net.setDefaultAutoSelectFamily === "function") {
   net.setDefaultAutoSelectFamily(false);
@@ -106,7 +106,7 @@ export async function POST(request) {
           const data = JSON.stringify({ progress: value, message, ...extra }) + "\n";
           controller.enqueue(encoder.encode(data));
         } catch {
-          // 切断済みの場合は無視
+       
         }
       };
 
@@ -235,7 +235,7 @@ export async function POST(request) {
         }
         console.timeEnd("3. 画像Base64変換");
 
-        // ★ Gemini 3.x 系対応の高速化設定（thinkingBudget: 0 は 400 エラーになるため thinkingLevel を使用）
+
         const baseAiConfig = {
           mediaResolution: "MEDIA_RESOLUTION_LOW",
           thinkingConfig: { thinkingLevel: "LOW" },
@@ -258,7 +258,7 @@ export async function POST(request) {
         let finalDrinkValue = 0;
         let finalDrinkCalorie = 0;
 
-        // パターン1: マイドリンクを使用する場合
+       
         if (useMydrink) {
           finalDrinkName = reqMyDrinkImgName || "マイドリンク";
 
@@ -320,7 +320,7 @@ export async function POST(request) {
             finalDrinkCalorie = resultVariables.drinkcalorie || 0;
           }
         }
-        // パターン2: 一般飲料（マイドリンク以外）
+       
         else {
           if (hasCustomValue) {
             currentStage = "AI解析（一般・量指定あり）";
@@ -501,7 +501,7 @@ export async function POST(request) {
 
         const isBusy = status === 503 || rawMessage.includes("high demand");
 
-        // ★ alert() だけでも詳細原因が読めるようにステータスと詳細メッセージを結合
+      
         let errorMessage = `「${currentStage}」でエラー (${status}): ${rawMessage}`;
         if (isTimeout) {
           errorMessage = `AI解析がタイムアウトしました（経過: ${elapsedSec}秒 / 試行: ${aiAttemptCount}回）`;
