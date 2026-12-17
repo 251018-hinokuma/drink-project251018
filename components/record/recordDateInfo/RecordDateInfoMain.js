@@ -7,7 +7,7 @@ import styles from "./RecordDateInfoMain.module.css";
 import Footer from "@/components/footer/Footer";
 
 export default function RecordDateInfoMain() {
-  // 💡 setUser, setNowScreen も取り出す
+
   const { user, setUser, searchDate, setNowScreen } = useDrink();
 
   if (!user) {
@@ -29,7 +29,7 @@ export default function RecordDateInfoMain() {
     0
   );
 
-  // "2026-10-23" を "2026/10/23" 表記に整形
+
   const formattedDate = searchDate
     ? String(searchDate).replace(/-/g, "/")
     : "日付未選択";
@@ -46,7 +46,7 @@ export default function RecordDateInfoMain() {
         deleteuserId: user?.userId || 1,
         deleterecordId: recordId,
       };
-      // 💡 スラッシュを1つに修正 (/api/user)
+ 
       const response = await fetch("/api/user", {
         method: "DELETE",
         headers: {
@@ -90,14 +90,14 @@ export default function RecordDateInfoMain() {
 
         <div className={styles.content}>
           <section className={styles.recordBox} aria-label="日別記録詳細">
-            {/* 上段：日付ヘッダー */}
+
             <div className={styles.dateHeader}>
               {formattedDate}
               <br /> 飲料量:{sumvalue}mL
               <br /> 合計カロリー:{sumcalorie}cal
             </div>
 
-            {/* 中段：縦4段カードの横スクロールリスト */}
+       
             {searchDrinkInfoList && searchDrinkInfoList.length > 0 ? (
               <div className={styles.cardList}>
                 {searchDrinkInfoList.map((list) => {
@@ -125,7 +125,7 @@ export default function RecordDateInfoMain() {
                         type="button"
                         className={styles.deleteButton}
                         onClick={() => {
-                          // 💡 list.recordId ではなく drinkRecordId（または _id）を渡す
+                          
                           handleSubmit(list.drinkRecordId || list._id);
                         }}
                       >

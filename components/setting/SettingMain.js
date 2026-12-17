@@ -13,7 +13,7 @@ export default function SettingMain() {
   const [timerStart, setTimerStart] = useState("09:00");
   const [timerEnd, setTimerEnd] = useState("20:00");
 
-  // Dateオブジェクトや文字列から "HH:mm" を抽出するヘルパー
+
   const formatHHMM = (dateInput) => {
     if (!dateInput) return "09:00";
     const date = new Date(dateInput);
@@ -23,18 +23,17 @@ export default function SettingMain() {
     return `${hours}:${minutes}`;
   };
 
-  // 入力された "HH:mm" から日本時間（+09:00）のISO文字列を生成する関数
+
   const createJSTDateString = (timeStr) => {
     const today = new Date();
     const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, "0");
     const dd = String(today.getDate()).padStart(2, "0");
 
-    // Zではなく +09:00 を付与して日本時間として保存
     return `${yyyy}-${mm}-${dd}T${timeStr}:00+09:00`;
   };
 
-  // user 読み込み時に初期値を State へセット
+
   useEffect(() => {
     if (user) {
       setTemperSetting(user.userTemperSetting ?? true);
@@ -44,7 +43,7 @@ export default function SettingMain() {
     }
   }, [user]);
 
-  // 温度・湿度設定の ON / OFF 切り替え
+
   const handleToggleTemper = async () => {
     const nextSetting = !temperSetting;
     setTemperSetting(nextSetting);
@@ -55,7 +54,7 @@ export default function SettingMain() {
     });
   };
 
-  // タイマー時間（分）の変更
+
   const handleChangeTimer = async () => {
     if (timerMinutes !== "" && !isNaN(Number(timerMinutes))) {
       await updateUser({
@@ -67,7 +66,7 @@ export default function SettingMain() {
     }
   };
 
-  // 開始時刻の変更
+
   const handleChangeTimerStart = async () => {
     const timeRegex = /^([01]?\d|2[0-3]):([0-5]\d)$/;
     if (timerStart && timeRegex.test(timerStart)) {
@@ -111,7 +110,7 @@ export default function SettingMain() {
         <Header />
 
         <div className={styles.content}>
-          {/* 1. 温度湿度によるタイマーの変化 ＋ トグルスイッチ */}
+       
           <section className={styles.temperRow}>
             <div className={styles.temperLabelBox}>
               温度湿度による
@@ -136,7 +135,7 @@ export default function SettingMain() {
             </button>
           </section>
 
-          {/* 2. タイマーの時間（上下連結ボックス ＋ 変更ボタン） */}
+        
           <section className={styles.timerIntervalSection}>
             <div className={styles.stackedBox}>
               <label htmlFor="setting-timer-min" className={styles.stackedHeader}>
@@ -165,9 +164,9 @@ export default function SettingMain() {
             </button>
           </section>
 
-          {/* 3. タイマーの開始時刻 〜 タイマーの終了時刻 ＋ 各変更ボタン */}
+       
           <section className={styles.timeRangeSection}>
-            {/* 左：開始時刻 */}
+         
             <div className={styles.timeColumn}>
               <div className={styles.timeBox}>
                 <label htmlFor="setting-timer-start" className={styles.timeBoxLabel}>
@@ -193,12 +192,12 @@ export default function SettingMain() {
               </button>
             </div>
 
-            {/* 中央：「〜」ボックス */}
+     
             <div className={styles.tildeBox} aria-hidden="true">
               〜
             </div>
 
-            {/* 右：終了時刻 */}
+         
             <div className={styles.timeColumn}>
               <div className={styles.timeBox}>
                 <label htmlFor="setting-timer-end" className={styles.timeBoxLabel}>

@@ -77,7 +77,7 @@ export default function Header() {
   return (
     <header className={styles.headerContainer}>
       <nav className={styles.headerBox} aria-label="画面ナビゲーション">
-        {/* 左：ホームに戻る（家アイコン） */}
+      
         <button
           type="button"
           onClick={() => setNowScreen("HOMEMAIN")}
@@ -100,7 +100,7 @@ export default function Header() {
           </svg>
         </button>
 
-        {/* 中央：1つ前の画面に戻る（Uターン矢印） */}
+      
         <button
           type="button"
           onClick={() => {
@@ -126,7 +126,7 @@ export default function Header() {
           </svg>
         </button>
 
-        {/* 右：現在のページ名 */}
+  
         <div className={styles.pageTitleBox}>{pageTitle}</div>
       </nav>
     </header>

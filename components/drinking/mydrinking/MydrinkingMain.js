@@ -66,9 +66,9 @@ export default function MydrinkingMain() {
 
         <div className={styles.content}>
           <div className={styles.panelGroup}>
-            {/* マイドリンク一覧枠 */}
+     
             <section className={styles.carouselBox} aria-label="マイドリンク一覧">
-              {/* 左上角の「＋」マイドリンク追加ボタン */}
+            
               <button
                 type="button"
                 className={styles.addButton}
@@ -79,7 +79,7 @@ export default function MydrinkingMain() {
                 +
               </button>
 
-              {/* 横スクロールカードリスト */}
+          
               {user?.drinkInfo && user.drinkInfo.length > 0 ? (
                 <div className={styles.cardList}>
                   {user.drinkInfo.map((d) => {
@@ -119,7 +119,7 @@ export default function MydrinkingMain() {
               )}
             </section>
 
-            {/* 下部2分割ボタン：手動入力 / 写真入力 */}
+ 
             <div className={styles.inputModeRow}>
               <button
                 type="button"

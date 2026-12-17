@@ -8,7 +8,7 @@ import Footer from "@/components/footer/Footer";
 export default function ChangeUIMain() {
   const { user, UI, updateUser } = useDrink();
 
-  // 1. user ロード前の保護
+
   if (!user) {
     return (
       <div className={styles.wrapper}>
@@ -36,20 +36,20 @@ export default function ChangeUIMain() {
 
         <div className={styles.content}>
           <div className={styles.panelGroup}>
-            {/* 上段：現在のUI表示ボックス */}
+     
             <div className={styles.currentUiBox}>
               現在のUI：{useUI?.UIName || "未設定"}
             </div>
 
-            {/* 下段：UI選択カードの横スクロール枠 */}
+     
             <section className={styles.carouselBox} aria-label="外見設定一覧">
               {UI && UI.length > 0 ? (
                 <div className={styles.cardList}>
                   {UI.map((uis) => {
-                    // 2. UIId / UIid の表記揺れに対応した ID 取得
+                 
                     const targetId = uis.UIId ?? uis.UIid;
 
-                    // 3. 数値/文字列の型を揃えて比較
+         
                     const isSelected =
                       Number(targetId) === Number(user?.userUI);
 

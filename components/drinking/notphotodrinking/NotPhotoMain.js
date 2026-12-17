@@ -78,12 +78,12 @@ export default function NotPhotoMain() {
 
         <div className={styles.content}>
           <form onSubmit={handleSubmit} className={styles.formGroup}>
-            {/* 上段：飲料名ボックス */}
+
             <div className={styles.drinkNameBox}>
               {useMydrinkInfo?.drinkName || "マイドリンク"}
             </div>
 
-            {/* 中段：飲んだ量入力ボックス */}
+
             <div className={styles.amountBox}>
               <label htmlFor="custom-drink-value" className={styles.amountLabel}>
                 飲んだ量
@@ -104,7 +104,7 @@ export default function NotPhotoMain() {
               </div>
             </div>
 
-            {/* 下段：楕円形の送信ボタン */}
+         
             <button
               type="submit"
               disabled={isSubmitting}

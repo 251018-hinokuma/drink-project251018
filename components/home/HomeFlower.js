@@ -177,10 +177,10 @@ export default function HomeFlower() {
           isDay ? styles.daySky : styles.nightSky
         }`}
       >
-        {/* 水槽用：背景専用の水濁りレイヤー */}
+
         <div className={styles.waterBackOverlay} aria-hidden="true" />
 
-        {/* 水槽用：下から上へ昇る気泡アニメーション */}
+
         <div className={styles.aquariumBubbles} aria-hidden="true">
           <span />
           <span />
@@ -191,7 +191,7 @@ export default function HomeFlower() {
         </div>
 
         <div className={styles.aquariumLayout}>
-          {/* 最上部：左（ユーザー名）・中央（住所）・右（開始時刻終了時刻） */}
+      
           <header className={styles.topHeaderBar}>
             <div className={styles.topUserName}>{user.userName}</div>
 
@@ -209,10 +209,10 @@ export default function HomeFlower() {
             </div>
           </header>
 
-          {/* 上段：太陽/月・天気・時刻/温湿度 */}
+    
           <div className={styles.topCluster}>
             <section className={styles.topSplitRow} aria-label="天気と時刻">
-              {/* レイヤー1：太陽 / 月（divとCSSのみで描画） */}
+    
               <div
                 className={`${styles.celestialBody} ${
                   isDay ? styles.sunBody : styles.moonBody
@@ -221,7 +221,7 @@ export default function HomeFlower() {
                 aria-label={isDay ? "太陽" : "月"}
               />
 
-              {/* 快晴時：太陽から降り注ぐ光線 */}
+     
               {isDay && isClearSky && (
                 <div
                   className={styles.sunRaysOverlay}
@@ -236,7 +236,7 @@ export default function HomeFlower() {
                 </div>
               )}
 
-              {/* レイヤー2：天気（太陽を覆い尽くすサイズ） */}
+  
               {useImageURL && (
                 <div
                   className={`${styles.weatherZone} ${
@@ -253,7 +253,7 @@ export default function HomeFlower() {
                 </div>
               )}
 
-              {/* レイヤー3：時刻・温度・湿度 */}
+        
               <div
                 className={styles.celestialInfoWrapper}
                 style={{ left: `${celestialLeft}%` }}
@@ -284,7 +284,7 @@ export default function HomeFlower() {
             </section>
           </div>
 
-          {/* 下部メイン：左にタイマー、中央に花、下部に水分補給 */}
+     
           <section className={styles.tankBodyRow} aria-label="花とタイマー">
             <div className={styles.timerZone}>
               <div
@@ -293,13 +293,7 @@ export default function HomeFlower() {
                 aria-label="タイマー"
               >
                 <div className={styles.timerInner}>
-                  {/* {useUI.TimerUI && (
-                    <img
-                      src={useUI.TimerUI}
-                      alt="タイマー"
-                      className={styles.timerIconImg}
-                    />
-                  )} */}
+
                   <span className={styles.timerLabel}>タイマー</span>
                   
                   <span className={styles.timerPercent}>{userProgress==3?"150%":userProgress==4?"200%":`${timerPercent}%`}</span>
@@ -324,12 +318,12 @@ export default function HomeFlower() {
                   />
                 </div>
 
-                {/* 花の下から伸びる茎 */}
+               
                 <div className={styles.stemLine} aria-hidden="true" />
               </div>
 
               <div className={styles.bottomWateringZone}>
-                {/* 左右の葉っぱ */}
+             
                 <div className={styles.leafLeft} aria-hidden="true" />
                 <div className={styles.leafRight} aria-hidden="true" />
 

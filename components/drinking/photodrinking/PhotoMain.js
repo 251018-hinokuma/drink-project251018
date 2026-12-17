@@ -201,12 +201,11 @@ export default function PhotoMain() {
 
         <div className={styles.content}>
           <form onSubmit={handleSubmit} className={styles.formGroup}>
-            {/* 1. 飲料名ボックス */}
+
             <div className={styles.drinkNameBox}>{displayDrinkName}</div>
 
-            {/* 2. 左右2分割の写真選択ボックス */}
             <div className={styles.photoSplitBox}>
-              {/* 左：飲む前の写真 */}
+     
               <label
                 className={`${styles.photoSlot} ${styles.photoSlotLeft} ${
                   isSubmitting ? styles.photoSlotDisabled : ""
@@ -238,7 +237,7 @@ export default function PhotoMain() {
                 )}
               </label>
 
-              {/* 右：飲んだ後の写真 */}
+             
               <label
                 className={`${styles.photoSlot} ${
                   isSubmitting ? styles.photoSlotDisabled : ""
@@ -271,7 +270,6 @@ export default function PhotoMain() {
               </label>
             </div>
 
-            {/* 3. 飲んだ量ボックス（任意手入力） */}
             <div className={styles.amountBox}>
               <label htmlFor="photo-custom-value" className={styles.amountLabel}>
                 飲んだ量
@@ -292,7 +290,7 @@ export default function PhotoMain() {
               </div>
             </div>
 
-            {/* 解析中の進捗バー */}
+       
             {isSubmitting && (
               <div className={styles.progressSection}>
                 <div className={styles.progressHeader}>
@@ -308,7 +306,7 @@ export default function PhotoMain() {
               </div>
             )}
 
-            {/* 4. 楕円形の送信ボタン */}
+    
             <button
               type="submit"
               disabled={isSubmitting}

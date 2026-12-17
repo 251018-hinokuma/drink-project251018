@@ -118,13 +118,13 @@ export default function HomeAquarium() {
           isDay ? styles.daySky : styles.nightSky
         } `}
       >
-        {/* 水槽用：背景専用の水濁りレイヤー */}
+    
         <div
           className={`${styles.waterBackOverlay} ${turbidityClass}`}
           aria-hidden="true"
         />
 
-        {/* 水槽用：下から上へ昇る気泡アニメーション */}
+      
         <div className={styles.aquariumBubbles} aria-hidden="true">
           <span />
           <span />
@@ -135,7 +135,7 @@ export default function HomeAquarium() {
         </div>
 
         <div className={styles.aquariumLayout}>
-          {/* 最上部：左（ユーザー名）・中央（住所）・右（開始時刻終了時刻） */}
+
           <header className={styles.topHeaderBar}>
             <div className={styles.topUserName}>{user.userName}</div>
 
@@ -153,7 +153,6 @@ export default function HomeAquarium() {
             </div>
           </header>
 
-          {/* 上段：天気＋時刻＋電灯（空白なく密着） */}
           <div className={styles.topCluster}>
             <section className={styles.topSplitRow} aria-label="天気と時刻">
               <div
@@ -196,7 +195,7 @@ export default function HomeAquarium() {
               </div>
             </section>
 
-            {/* 電灯バー：文字なし・下部へ光が出る表現 */}
+          
             <div
               className={`${styles.lampBar} ${
                 isDay ? styles.lampBright : styles.lampDark
@@ -210,7 +209,6 @@ export default function HomeAquarium() {
             </div>
           </div>
 
-          {/* 下部メイン：左に下から上へ増える縦ゲージ、中央に魚、下部に水分補給 */}
           <section className={styles.tankBodyRow} aria-label="水槽とタイマー">
             <div className={styles.timerZone}>
               <div className={styles.timerRing} aria-label="タイマーゲージ">
@@ -229,11 +227,7 @@ export default function HomeAquarium() {
                   />
                 </div>
               </div>
-              {/* <img
-                src={useUI.TimerUI}
-                alt="タイマー"
-                className={styles.timerLabel}
-              /> */}
+     
               <span className={styles.timerLabel}>タイマー</span>
               <span className={styles.timerPercent}>{userProgress==3?"150":userProgress==4?"200":`${timerPercent}`}%</span>
               <span className={styles.timerSubText}>

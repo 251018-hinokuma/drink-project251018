@@ -66,7 +66,7 @@ export default function AddmyDrinkMain() {
 
         <div className={styles.content}>
           <form onSubmit={handleSubmit} className={styles.formGroup}>
-            {/* 1. 飲料名ボックス */}
+          
             <div className={styles.nameBox}>
               <label htmlFor="add-drink-name" className={styles.boxLabel}>
                 飲料名
@@ -83,7 +83,7 @@ export default function AddmyDrinkMain() {
               />
             </div>
 
-            {/* 2. 内容量ボックス */}
+   
             <div className={styles.numberBox}>
               <label htmlFor="add-drink-value" className={styles.boxLabel}>
                 内容量
@@ -105,7 +105,7 @@ export default function AddmyDrinkMain() {
               </div>
             </div>
 
-            {/* 3. 100mlごとのカロリーボックス */}
+     
             <div className={styles.numberBox}>
               <label htmlFor="add-drink-calorie" className={styles.boxLabel}>
                 100mlごとのカロリー
@@ -126,7 +126,7 @@ export default function AddmyDrinkMain() {
               </div>
             </div>
 
-            {/* 4. 楕円形の追加ボタン */}
+     
             <button type="submit" className={styles.submitButton}>
               追加
             </button>

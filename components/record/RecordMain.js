@@ -91,7 +91,7 @@ export default function RecordMain() {
 
                 return (
                   <section key={yearGroup.year} className={styles.yearSection}>
-                    {/* 第1階層：[ ∨ ] ＋ [ 2026 ] */}
+            
                     <div className={styles.yearHeaderRow}>
                       <button
                         type="button"
@@ -122,7 +122,6 @@ export default function RecordMain() {
                       </button>
                     </div>
 
-                    {/* 2026の後ろに続く外枠div：Vボックスを開いたときだけ表示され中身に合わせて伸びる */}
                     {isYearOpen && (
                       <div className={styles.yearBodyFrame}>
                         <div className={styles.monthList}>
@@ -136,7 +135,7 @@ export default function RecordMain() {
                                 key={monthGroup.month}
                                 className={styles.monthSection}
                               >
-                                {/* 第2階層（1段インデント）：[ ∨ ] ＋ [ 2026/10 ] */}
+                   
                                 <div className={styles.monthHeaderRow}>
                                   <button
                                     type="button"
@@ -171,7 +170,7 @@ export default function RecordMain() {
                                   </button>
                                 </div>
 
-                                {/* 第3階層（2段インデント）：[ 詳細 ] [ 2026/10/23 ] [ ○件 ] */}
+                            
                                 {isMonthOpen && (
                                   <div className={styles.dayList}>
                                     {monthGroup.days.map((dayItem) => (
