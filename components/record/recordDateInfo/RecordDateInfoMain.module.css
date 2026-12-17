@@ -148,3 +148,8 @@
   font-weight: 700;
   color: #64748b;
 }
+
+.deleteButton{
+  background-color: red;
+  color: black;
+}
