@@ -5,14 +5,15 @@ import { useDrink } from "@/context/DrinkContext";
 import Header from "@/components/header/Header";
 import styles from "./SettingMain.module.css";
 import Footer from "@/components/footer/Footer";
+
 export default function SettingMain() {
-  const { user, updateUser, setDrinkTimer,setNowScreen,setLoginUser } = useDrink();
+  const { user, updateUser, setDrinkTimer, setNowScreen, setLoginUser } = useDrink();
 
   const [temperSetting, setTemperSetting] = useState(true);
   const [timerMinutes, setTimerMinutes] = useState(20);
   const [timerStart, setTimerStart] = useState("09:00");
   const [timerEnd, setTimerEnd] = useState("20:00");
-
+  const [newUserName, setNewUserName] = useState(""); // 初期値を空文字に変更
 
   const formatHHMM = (dateInput) => {
     if (!dateInput) return "09:00";
@@ -23,7 +24,6 @@ export default function SettingMain() {
     return `${hours}:${minutes}`;
   };
 
-
   const createJSTDateString = (timeStr) => {
     const today = new Date();
     const yyyy = today.getFullYear();
@@ -33,16 +33,15 @@ export default function SettingMain() {
     return `${yyyy}-${mm}-${dd}T${timeStr}:00+09:00`;
   };
 
-
   useEffect(() => {
     if (user) {
       setTemperSetting(user.userTemperSetting ?? true);
       setTimerMinutes(user.userTimer ?? 20);
       setTimerStart(formatHHMM(user.userStartTimer));
       setTimerEnd(formatHHMM(user.userEndTimer));
+      setNewUserName(user.userName ?? ""); // userNameを初期値としてセット
     }
   }, [user]);
-
 
   const handleToggleTemper = async () => {
     const nextSetting = !temperSetting;
@@ -54,18 +53,16 @@ export default function SettingMain() {
     });
   };
 
-
   const handleChangeTimer = async () => {
     if (timerMinutes !== "" && !isNaN(Number(timerMinutes))) {
       await updateUser({
         ...user,
         userTimer: Number(timerMinutes),
       });
-      setDrinkTimer(timerMinutes * 60);
+      setDrinkTimer(Number(timerMinutes) * 60);
       alert("タイマー時間を変更しました");
     }
   };
-
 
   const handleChangeTimerStart = async () => {
     const timeRegex = /^([01]?\d|2[0-3]):([0-5]\d)$/;
@@ -96,6 +93,20 @@ export default function SettingMain() {
     }
   };
 
+  // 名前の変更（条件判定を修正）
+  const handleChangeName = async () => {
+    const trimmedName = newUserName.trim();
+    if (trimmedName !== "") {
+      await updateUser({
+        ...user,
+        userName: trimmedName,
+      });
+      alert("名前を変更しました");
+    } else {
+      alert("名前を入力してください");
+    }
+  };
+
   if (!user) {
     return (
       <div className={styles.wrapper}>
@@ -110,7 +121,6 @@ export default function SettingMain() {
         <Header />
 
         <div className={styles.content}>
-       
           <section className={styles.temperRow}>
             <div className={styles.temperLabelBox}>
               温度湿度による
@@ -135,7 +145,6 @@ export default function SettingMain() {
             </button>
           </section>
 
-        
           <section className={styles.timerIntervalSection}>
             <div className={styles.stackedBox}>
               <label htmlFor="setting-timer-min" className={styles.stackedHeader}>
@@ -164,9 +173,7 @@ export default function SettingMain() {
             </button>
           </section>
 
-       
           <section className={styles.timeRangeSection}>
-         
             <div className={styles.timeColumn}>
               <div className={styles.timeBox}>
                 <label htmlFor="setting-timer-start" className={styles.timeBoxLabel}>
@@ -192,12 +199,10 @@ export default function SettingMain() {
               </button>
             </div>
 
-     
             <div className={styles.tildeBox} aria-hidden="true">
               〜
             </div>
 
-         
             <div className={styles.timeColumn}>
               <div className={styles.timeBox}>
                 <label htmlFor="setting-timer-end" className={styles.timeBoxLabel}>
@@ -223,14 +228,43 @@ export default function SettingMain() {
               </button>
             </div>
           </section>
-          <div>
+
+          <section className={styles.timerIntervalSection}>
+            <div className={styles.stackedBox}>
+              <label htmlFor="setting-newname" className={styles.stackedHeader}>
+                名前の変更
+              </label>
+              <div className={styles.stackedInputRow}>
+                <input
+                  id="setting-newname"
+                  type="text"
+                  value={newUserName}
+                  onChange={(e) => setNewUserName(e.target.value)}
+                  className={styles.numberInput}
+                />
+              </div>
+            </div>
+
             <button
-            className={styles.logoutButton}
-            onClick={()=>{
-              setLoginUser(null);
-              setNowScreen("LOGIN");
-            }}
-            >ログアウト</button>
+              type="button"
+              onClick={handleChangeName}
+              className={styles.ovalButton}
+            >
+              変更
+            </button>
+          </section>
+
+          <div className={styles.logoutSection}>
+            <button
+              type="button"
+              className={styles.logoutButton}
+              onClick={() => {
+                setLoginUser(null);
+                setNowScreen("LOGIN");
+              }}
+            >
+              ログアウト
+            </button>
           </div>
         </div>
         <Footer />
