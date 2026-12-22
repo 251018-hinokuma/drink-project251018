@@ -51,8 +51,8 @@ export async function POST(request) {
       drinkCalorie: String(drinkCalorie || 0),
       drinkDate: new Date(),
     };
-
-    const searchFilter = { userId: 1 };
+    const userId = new URL(request.url).searchParams.get("userId");
+    const searchFilter = { userId: Number(userId) };
 
 
     const updatedUser = await User.findOneAndUpdate(
@@ -94,9 +94,10 @@ export async function PUT(request) {
     delete body.__v;
 
     await connectDB();
-
+    const userId = new URL(request.url).searchParams.get("userId");
+    const searchFilter = { userId: Number(userId) };
     const updatedUser = await User.findOneAndUpdate(
-      { userId: 1 },
+      searchFilter,
       { $set: body },
       { new: true, runValidators: true, upsert: true }
     );

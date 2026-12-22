@@ -315,7 +315,8 @@ useEffect(() => {
 
   const updateUser = async (newUserData) => {
     try {
-      const res = await fetch("/api/user", {
+      const targetUserId = newUserData?.userId ?? user?.userId ?? loginUser ?? 1;
+      const res = await fetch(`/api/user?userId=${targetUserId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newUserData),
