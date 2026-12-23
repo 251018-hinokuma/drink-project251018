@@ -8,13 +8,13 @@ import styles from "./RecordMain.module.css";
 import Footer from "@/components/footer/Footer";
 export default function RecordMain() {
   const { user, setNowScreen, setSearchDate } = useDrink();
-  // 初期状態 {} のときはすべて折りたたみ（true になった項目だけ展開）
+  
   const [expandedYears, setExpandedYears] = useState({});
   const [expandedMonths, setExpandedMonths] = useState({});
 
   const datesObj = SearchDate(user) || {};
 
-  // 日付文字列 (例: "2026-10-23") を 年 -> 年/月 -> 日付リスト の階層構造に整理
+ 
   const groupedHistory = useMemo(() => {
     const yearsMap = {};
 

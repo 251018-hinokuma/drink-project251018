@@ -16,18 +16,18 @@ export function DrinkProvider({ children }) {
     setUseMydrinkId(null)
   },[])
 
-  const [UI, setUI] = useState([]); // UI情報の管理用 State
+  const [UI, setUI] = useState([]);
 
 
   const [searchDate, setSearchDate] = useState("");
 
-  const [drinkTimer, setDrinkTimer] = useState(0); // デフォルト 20分 (= 1200秒)
+  const [drinkTimer, setDrinkTimer] = useState(0); 
   const [calculatedTimer, setCalculatedTimer] = useState(600);
   const [timerCount, setTimerCount] = useState(0);
   const [userProgress, setProgress] = useState(0);
   const [nowDate, setNowDate] = useState("");
 
-  // 位置情報と気象データ
+  
   const [location, setLocation] = useState({ lat: null, lng: null });
   const [address, setAddress] = useState({ address: null, city: null, state: null, country: null });
   const [weatherData, setWeatherData] = useState({ temperature: null, humidity: null ,weather:null});
@@ -41,7 +41,7 @@ export function DrinkProvider({ children }) {
     return () => clearInterval(interval);
   }, [nowDate]);
 
-  // ★ 位置情報・天気・都市名の取得関数
+ 
   const getLocation = useCallback(() => {
     if (typeof window === "undefined" || !navigator.geolocation) {
       console.error("この環境は位置情報をサポートしていません。");
@@ -56,13 +56,13 @@ export function DrinkProvider({ children }) {
         setLocation({ lat, lng });
         console.log(`緯度: ${lat}, 経度: ${lng}`);
 
-        // Open-Meteo 気象情報取得 API
+      
         const weatherurl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,weather_code`;
 
-        // ★ 修正: OpenStreetMap Nominatim 逆ジオコーディング API (format=json を指定)
+       
         const cityurl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10&addressdetails=1`;
 
-        // 1. 気象データの取得
+        
         try {
           const weatherResponse = await fetch(weatherurl);
           const weatherdata = await weatherResponse.json();
@@ -90,11 +90,11 @@ export function DrinkProvider({ children }) {
           console.error("気象データの取得に失敗しました:", error);
         }
 
-        // 2. 都市名・住所データの取得
+     
         try {
           const cityResponse = await fetch(cityurl, {
             headers: {
-              "Accept-Language": "ja", // 日本語表記で取得
+              "Accept-Language": "ja",
             },
           });
           const citydata = await cityResponse.json();
@@ -127,7 +127,6 @@ export function DrinkProvider({ children }) {
     );
   }, []);
 
-  // 初期ユーザーデータ取得
   useEffect(() => {
     async function initDrink() {
       try {
@@ -170,7 +169,7 @@ export function DrinkProvider({ children }) {
   
   
 
-  //UI取得
+
  
 useEffect(() => {
   async function initUI() {
@@ -179,7 +178,7 @@ useEffect(() => {
 
       if (UIRes.ok) {
         const UIData = await UIRes.json();
-        // ★ user ではなく ui の存在を確認し、UIData.ui をセットする
+      
         if (UIData?.ui) {
           setUI(UIData.ui);
           return;
@@ -198,12 +197,12 @@ useEffect(() => {
   initUI();
 }, []);
 
-  // 位置情報の取得実行
+
   useEffect(() => {
     getLocation();
   }, [getLocation]);
 
-  // 気温・湿度による目標タイマー時間の計算
+ 
   useEffect(() => {
     let calculatedtimer = drinkTimer;
 
@@ -230,7 +229,7 @@ useEffect(() => {
     setCalculatedTimer(calculatedtimer);
   }, [drinkTimer, weatherData.temperature, weatherData.humidity, user?.userTemperSetting,loginUser]);
 
-  // タイムスタンプ + localStorage によるタイマー計算
+ 
   useEffect(() => {
     if (!user || !user.userStartTimer || !user.userEndTimer) return;
     const nowDate= new Date();
@@ -261,7 +260,7 @@ useEffect(() => {
       const diffInSeconds = Math.floor((now - start) / 1000);
 
       const currentCount =
-        //diffInSeconds >= calculatedTimer ? calculatedTimer : diffInSeconds;
+     
         diffInSeconds;
       setTimerCount(currentCount);
 
@@ -286,22 +285,22 @@ useEffect(() => {
     return () => clearInterval(intervalId);
   }, [calculatedTimer,user,loginUser]);
 
-  // タイマーリセット処理
+
   const resetCount = useCallback(() => {
     resetTimerStorage();
     setTimerCount(0);
     setProgress(0);
   }, []);
 
-  // 1. ブラウザが対応しているか確認
+
   useEffect(()=>{
     if (!("Notification" in window)) {
   alert("このブラウザはデスクトップ通知に対応していません。");
 } else if (Notification.permission === "granted") {
-  // 2. すでに許可されている場合はすぐに通知を出す
+
   showNotification(userProgress);
 } else if (Notification.permission !== "denied") {
-  // 3. 許可をリクエスト（※必ずボタンクリック等のイベント内で呼ぶこと）
+
   Notification.requestPermission().then((permission) => {
     if (permission === "granted") {
       showNotification(userProgress);

@@ -13,7 +13,7 @@ export default function SettingMain() {
   const [timerMinutes, setTimerMinutes] = useState(20);
   const [timerStart, setTimerStart] = useState("09:00");
   const [timerEnd, setTimerEnd] = useState("20:00");
-  const [newUserName, setNewUserName] = useState(""); // 初期値を空文字に変更
+  const [newUserName, setNewUserName] = useState("");
 
   const formatHHMM = (dateInput) => {
     if (!dateInput) return "09:00";
@@ -39,7 +39,7 @@ export default function SettingMain() {
       setTimerMinutes(user.userTimer ?? 20);
       setTimerStart(formatHHMM(user.userStartTimer));
       setTimerEnd(formatHHMM(user.userEndTimer));
-      setNewUserName(user.userName ?? ""); // userNameを初期値としてセット
+      setNewUserName(user.userName ?? ""); 
     }
   }, [user]);
 
@@ -78,7 +78,7 @@ export default function SettingMain() {
     }
   };
 
-  // 終了時刻の変更
+  
   const handleChangeTimerEnd = async () => {
     const timeRegex = /^([01]?\d|2[0-3]):([0-5]\d)$/;
     if (timerEnd && timeRegex.test(timerEnd)) {
@@ -93,7 +93,7 @@ export default function SettingMain() {
     }
   };
 
-  // 名前の変更（条件判定を修正）
+
   const handleChangeName = async () => {
     const trimmedName = newUserName.trim();
     if (trimmedName !== "") {
